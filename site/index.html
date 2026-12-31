@@ -72,9 +72,9 @@
     </header>
 
     <div class="hero">
-      <div class="pill">100% Local CLI · Zero Code Upload · Node 18+</div>
+      <div class="pill">Runs locally, never uploads your code · Node 18+</div>
       <h1>Catch leaked API keys and exposed Supabase tables before you ship.</h1>
-      <p class="sub">Built for founders shipping with Lovable, Bolt.new, Cursor, v0, Next.js and Supabase. Run a local checklist and scanner that catch common leaks and open RLS policies before you launch. This is not a guarantee that an app is fully secure.</p>
+      <p class="sub">Built for founders shipping with Lovable, Bolt.new, Cursor, v0, Next.js and Supabase. The scanner runs locally, never uploads your code, and catches common leaks and open RLS policies. This is not a guarantee that an app is fully secure.</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="hero-buy-pro" href="https://sirawit11.gumroad.com/l/shipsafe-audit">Buy Pro Kit — $29</a>
         <a class="btn btn-secondary" href="sample-report.html">View Sample Report</a>
@@ -103,16 +103,16 @@
       <p class="muted">The free checker and ShipSafe Lite CLI catch a short list of common leaks. The Pro Kit is a fuller local checklist and scanner. Neither one proves that an app is fully secure.</p>
       <div class="grid-3">
         <div class="card">
-          <h3>Deterministic, Not Probabilistic</h3>
-          <p class="muted">LLMs skip files, hallucinate line numbers, and require pasting private code into a chat box. The Pro CLI scans every file locally with 32 exact rules and reports exact <code>file:line</code> matches.</p>
+          <h3>Fast, repeatable pattern checks (they catch common mistakes, not every logic bug)</h3>
+          <p class="muted">The Pro CLI runs locally, never uploads your code, and applies 32 scanner rules with <code>file:line</code> matches. These checks catch common mistakes, not every logic bug.</p>
         </div>
         <div class="card">
-          <h3>Copy-Paste Production Fixes</h3>
-          <p class="muted">Includes tested Supabase RLS SQL templates (user-owned, multi-tenant orgs, private storage buckets), Next.js rate-limiting and header middleware, and a verified Stripe webhook handler.</p>
+          <h3>Starter templates to adapt</h3>
+          <p class="muted">Includes Supabase RLS SQL starter templates to adapt (user-owned, multi-tenant orgs, private storage buckets), Next.js rate-limiting and header middleware, and a Stripe webhook starter template.</p>
         </div>
         <div class="card">
           <h3>Launch Report You Can Share</h3>
-          <p class="muted">Generate a clean HTML security report plus a 30-check Excel Launch Readiness Workbook and Sign-Off Sheet when you need a written record of what was checked.</p>
+          <p class="muted">Generate an HTML report plus a 30-item workbook and a launch checklist sign-off page when you need a written record of what was checked.</p>
         </div>
       </div>
     </section>
@@ -126,34 +126,18 @@
           <div class="price">$29 <small>one-time</small></div>
           <p class="muted">Instant ZIP download after Gumroad checkout. Use on unlimited personal and client repositories.</p>
           <ul class="check">
-            <li><strong>shipsafe-scan.mjs</strong> — 32-check zero-dependency Node 18+ CLI (HTML, JSON, Markdown reports + CI <code>--strict</code> mode)</li>
-            <li><strong>Supabase RLS SQL Pack</strong> — User-owned, multi-tenant org, and private storage bucket policies</li>
-            <li><strong>Next.js Security Middleware</strong> — Rate limiting (429) + HSTS, CSP, X-Frame-Options headers</li>
-            <li><strong>Verified Stripe Webhook Template</strong> — HMAC signature check + idempotency guard</li>
+            <li><strong>shipsafe-scan.mjs</strong> — 32 scanner rules, zero-dependency Node 18+ CLI (HTML, JSON, Markdown reports + CI <code>--strict</code> mode)</li>
+            <li><strong>Supabase RLS SQL Pack</strong> — Starter templates to adapt for user-owned, multi-tenant org, and private storage bucket policies</li>
+            <li><strong>Next.js Security Middleware</strong> — Rate limiting (429) + HSTS and X-Frame-Options headers</li>
+            <li><strong>Stripe Webhook Starter Template</strong> — HMAC signature check + idempotency guard, to adapt</li>
             <li><strong>Emergency Key Rotation Playbook</strong> — Git-history scrub and rotation checklist</li>
-            <li><strong>Excel Launch Audit Workbook (.xlsx)</strong> — 30-point matrix + Client Sign-Off Sheet</li>
+            <li><strong>Excel Launch Audit Workbook (.xlsx)</strong> — 30-item workbook + launch checklist sign-off page</li>
           </ul>
           <a class="btn btn-primary checkout-btn" style="width:100%; text-align:center;" data-checkout="pro-kit" id="buy-pro" href="https://sirawit11.gumroad.com/l/shipsafe-audit">Buy Pro Kit — $29</a>
         </div>
-        <div class="card">
-          <h3>ShipSafe Express Audit (Done-For-You)</h3>
-          <div class="price">$49 <small>one-time · 24h delivery</small></div>
-          <p class="muted">A second pair of eyes before Product Hunt or your first paying users. Zero meetings, fixed scope. Express Audit is not for sale yet.</p>
-          <ul class="check">
-            <li><strong>Everything in the $29 Pro Kit included</strong></li>
-            <li>Live URL security header, client-bundle key exposure, and public endpoint check</li>
-            <li>Full 32-check repository audit (if you share a read-only GitHub link)</li>
-            <li>Prioritized Critical/High/Medium HTML + Markdown report with exact fix patches</li>
-            <li>Delivered directly to your inbox within 24 hours</li>
-          </ul>
-          <a class="btn btn-secondary checkout-btn" style="width:100%; text-align:center;" data-checkout="express-audit" id="buy-express" href="#express-soon">Order Express Audit — $49</a>
-        </div>
       </div>
-      <p class="muted" id="refund-note" style="margin-top:22px;">14-Day Refund Guarantee: if it doesn't run cleanly on Node 18+ or doesn't save you hours of pre-launch security work, reply to your receipt email within 14 days for a full refund.</p>
-      <div class="note" id="express-soon">
-        <strong>Express Audit opening soon.</strong>
-        The $49 done-for-you audit is not for sale yet. The $29 Pro Kit is available now on Gumroad.
-      </div>
+      <p class="muted" style="margin-top:18px;">Done-for-you audit: coming later</p>
+      <p class="muted" id="refund-note" style="margin-top:22px;">14-day refund: if a file is missing, the scanner doesn't run on Node 18+, or the kit doesn't match this page, reply to your Gumroad receipt email within 14 days for a full refund.</p>
     </section>
 
     <section>
@@ -161,7 +145,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>Does the CLI upload my code?</h3>
-          <p class="muted">Never. ShipSafe Lite is plain readable JavaScript with zero dependencies and zero network requests. It runs on your machine against a local path.</p>
+          <p class="muted">Never. The scanner runs locally, never uploads your code. ShipSafe Lite is plain readable JavaScript with zero dependencies and zero network requests.</p>
         </div>
         <div class="card">
           <h3>What stacks are supported?</h3>
@@ -169,7 +153,7 @@
         </div>
         <div class="card">
           <h3>What if a paid kit does not work for me?</h3>
-          <p class="muted">14-Day Refund Guarantee: if it doesn't run cleanly on Node 18+ or doesn't save you hours of pre-launch security work, reply to your receipt email within 14 days for a full refund.</p>
+          <p class="muted">14-day refund: if a file is missing, the scanner doesn't run on Node 18+, or the kit doesn't match this page, reply to your Gumroad receipt email within 14 days for a full refund.</p>
         </div>
         <div class="card">
           <h3>Is this a replacement for a formal penetration test?</h3>
@@ -188,11 +172,9 @@
 
   <script>
     const CHECKOUT_PRO_URL = 'https://sirawit11.gumroad.com/l/shipsafe-audit';
-    const CHECKOUT_EXPRESS_URL = '#express-soon';
 
     document.getElementById('buy-pro').setAttribute('href', CHECKOUT_PRO_URL);
     document.getElementById('hero-buy-pro').setAttribute('href', CHECKOUT_PRO_URL);
-    document.getElementById('buy-express').setAttribute('href', CHECKOUT_EXPRESS_URL);
 
     const CHECKS = [
       { sev: "CRITICAL", title: "Hardcoded OpenAI API Key", re: /\bsk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}\b/ },
@@ -263,11 +245,11 @@
         if (!seen[h.title]) { seen[h.title] = true; unique.push(h); }
       });
       if (!unique.length) {
-        out.innerHTML = '<div class="ok">No issues matched these quick browser checks. Run ShipSafe Lite across your entire repository before launch.</div>';
+        out.innerHTML = '<div class="ok">No matches found for these browser checks. This is not a security guarantee. Run ShipSafe Lite across your entire repository before launch.</div>';
         return;
       }
       out.innerHTML = unique.map(h => '<div class="hit"><strong>[' + h.sev + ']</strong> ' + h.title + '</div>').join("") +
-        '<div style="margin-top:10px;color:#94a3b8;">Found ' + unique.length + ' issue(s) in this snippet. ShipSafe Lite scans a local repository with 8 core checks. The Pro Kit adds the full 32-check audit and copy-paste SQL and middleware fixes.</div>';
+        '<div style="margin-top:10px;color:#94a3b8;">Found ' + unique.length + ' issue(s) in this snippet. ShipSafe Lite scans a local repository with 8 core checks. The Pro Kit adds 32 scanner rules and starter templates to adapt.</div>';
     }
   </script>
 </body>

@@ -81,5 +81,5 @@ else walk(target);
 console.log(`ShipSafe Lite: ${hits.length} findings across 8 core checks.`);
 for (const h of hits) console.log(`  [${h.sev}] ${h.id} ${h.title} -> ${h.file}`);
 console.log("\nPrivacy: this scan ran locally and made no network requests.");
-console.log("Full ShipSafe Audit kit (32 checks, reports, SQL and middleware fixes):");
+console.log("Full ShipSafe Audit kit (32 scanner rules, reports, SQL and middleware starter templates):");
 console.log("https://ppv888.github.io/shipsafe-audit/");
