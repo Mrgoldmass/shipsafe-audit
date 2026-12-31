@@ -73,10 +73,10 @@
 
     <div class="hero">
       <div class="pill">100% Local CLI · Zero Code Upload · Node 18+</div>
-      <h1>Ship your vibe-coded app without leaking API keys or exposing Supabase tables.</h1>
-      <p class="sub">Built for founders shipping with Lovable, Bolt.new, Cursor, v0, Next.js and Supabase. Run deterministic security checks offline, fix leaked keys and open RLS policies, and launch with a clearer picture of what is exposed.</p>
+      <h1>Catch leaked API keys and exposed Supabase tables before you ship.</h1>
+      <p class="sub">Built for founders shipping with Lovable, Bolt.new, Cursor, v0, Next.js and Supabase. Run a local checklist and scanner that catch common leaks and open RLS policies before you launch. This is not a guarantee that an app is fully secure.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#pricing">See Pro Kit pricing — $29</a>
+        <a class="btn btn-primary" id="hero-buy-pro" href="https://sirawit11.gumroad.com/l/shipsafe-audit">Buy Pro Kit — $29</a>
         <a class="btn btn-secondary" href="sample-report.html">View Sample Report</a>
         <a class="btn btn-secondary" href="https://github.com/ppv888/shipsafe-audit">Free open-source CLI</a>
       </div>
@@ -100,7 +100,7 @@
 
     <section id="included">
       <h2>What the paid kit is for</h2>
-      <p class="muted">The free checker and ShipSafe Lite CLI catch a short list of high-impact leaks. The Pro Kit is the full local audit workflow.</p>
+      <p class="muted">The free checker and ShipSafe Lite CLI catch a short list of common leaks. The Pro Kit is a fuller local checklist and scanner. Neither one proves that an app is fully secure.</p>
       <div class="grid-3">
         <div class="card">
           <h3>Deterministic, Not Probabilistic</h3>
@@ -119,12 +119,12 @@
 
     <section id="pricing">
       <h2>Simple One-Time Pricing</h2>
-      <p class="muted">No subscriptions. Checkout is not live yet. Use the free checker and open-source CLI while paid kits are being prepared.</p>
+      <p class="muted">No subscriptions. The $29 Pro Kit is available on Gumroad. ShipSafe is a checklist and scanner that catches common issues. It does not guarantee that an app is fully secure.</p>
       <div class="grid-2">
         <div class="card" style="border-color:var(--accent);">
           <h3>ShipSafe Pro Kit (Self-Service)</h3>
           <div class="price">$29 <small>one-time</small></div>
-          <p class="muted">ZIP download for unlimited personal and client repositories, once checkout opens.</p>
+          <p class="muted">Instant ZIP download after Gumroad checkout. Use on unlimited personal and client repositories.</p>
           <ul class="check">
             <li><strong>shipsafe-scan.mjs</strong> — 32-check zero-dependency Node 18+ CLI (HTML, JSON, Markdown reports + CI <code>--strict</code> mode)</li>
             <li><strong>Supabase RLS SQL Pack</strong> — User-owned, multi-tenant org, and private storage bucket policies</li>
@@ -133,12 +133,12 @@
             <li><strong>Emergency Key Rotation Playbook</strong> — Git-history scrub and rotation checklist</li>
             <li><strong>Excel Launch Audit Workbook (.xlsx)</strong> — 30-point matrix + Client Sign-Off Sheet</li>
           </ul>
-          <a class="btn btn-primary checkout-btn" style="width:100%; text-align:center;" data-checkout="pro-kit" id="buy-pro" href="#checkout-soon">Buy Pro Kit — $29</a>
+          <a class="btn btn-primary checkout-btn" style="width:100%; text-align:center;" data-checkout="pro-kit" id="buy-pro" href="https://sirawit11.gumroad.com/l/shipsafe-audit">Buy Pro Kit — $29</a>
         </div>
         <div class="card">
           <h3>ShipSafe Express Audit (Done-For-You)</h3>
           <div class="price">$49 <small>one-time · 24h delivery</small></div>
-          <p class="muted">A second pair of eyes before Product Hunt or your first paying users. Zero meetings, fixed scope. Orders open with checkout.</p>
+          <p class="muted">A second pair of eyes before Product Hunt or your first paying users. Zero meetings, fixed scope. Express Audit is not for sale yet.</p>
           <ul class="check">
             <li><strong>Everything in the $29 Pro Kit included</strong></li>
             <li>Live URL security header, client-bundle key exposure, and public endpoint check</li>
@@ -146,12 +146,13 @@
             <li>Prioritized Critical/High/Medium HTML + Markdown report with exact fix patches</li>
             <li>Delivered directly to your inbox within 24 hours</li>
           </ul>
-          <a class="btn btn-secondary checkout-btn" style="width:100%; text-align:center;" data-checkout="express-audit" id="buy-express" href="#checkout-soon">Order Express Audit — $49</a>
+          <a class="btn btn-secondary checkout-btn" style="width:100%; text-align:center;" data-checkout="express-audit" id="buy-express" href="#express-soon">Order Express Audit — $49</a>
         </div>
       </div>
-      <div class="note" id="checkout-soon">
-        <strong>Launching shortly — checkout opens in the next few days.</strong>
-        Paid kits are not for sale yet. The $29 and $49 buttons stay on this page until checkout URLs are added.
+      <p class="muted" id="refund-note" style="margin-top:22px;">If the files don't open or are incomplete, contact us through Gumroad and we'll fix it or refund you.</p>
+      <div class="note" id="express-soon">
+        <strong>Express Audit opening soon.</strong>
+        The $49 done-for-you audit is not for sale yet. The $29 Pro Kit is available now on Gumroad.
       </div>
     </section>
 
@@ -168,11 +169,11 @@
         </div>
         <div class="card">
           <h3>What if a paid kit does not work for me?</h3>
-          <p class="muted">When checkout opens, a 14-day refund policy will apply. Reply to the purchase receipt email. Until then, nothing is charged on this site.</p>
+          <p class="muted">If the files don't open or are incomplete, contact us through Gumroad and we'll fix it or refund you.</p>
         </div>
         <div class="card">
           <h3>Is this a replacement for a formal penetration test?</h3>
-          <p class="muted">No. ShipSafe Audit catches high-impact misconfigurations (leaked keys, open RLS, missing webhook verification, missing rate limits) that show up often in early-stage vibe-coded apps.</p>
+          <p class="muted">No. ShipSafe Audit is a checklist and scanner that catches common issues such as leaked keys, open RLS, missing webhook verification, and missing rate limits. It does not guarantee that an app is fully secure.</p>
         </div>
       </div>
     </section>
@@ -186,10 +187,11 @@
   </div>
 
   <script>
-    const CHECKOUT_PRO_URL = '#checkout-soon';
-    const CHECKOUT_EXPRESS_URL = '#checkout-soon';
+    const CHECKOUT_PRO_URL = 'https://sirawit11.gumroad.com/l/shipsafe-audit';
+    const CHECKOUT_EXPRESS_URL = '#express-soon';
 
     document.getElementById('buy-pro').setAttribute('href', CHECKOUT_PRO_URL);
+    document.getElementById('hero-buy-pro').setAttribute('href', CHECKOUT_PRO_URL);
     document.getElementById('buy-express').setAttribute('href', CHECKOUT_EXPRESS_URL);
 
     const CHECKS = [

@@ -5,6 +5,7 @@ Local security checks for vibe-coded Next.js, Supabase, and Stripe apps.
 - Landing page: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
 - Free open-source scanner: [`cli/shipsafe-lite.mjs`](cli/shipsafe-lite.mjs)
 - Full ShipSafe Audit kit: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
+- Buy the $29 Pro Kit on Gumroad: [https://sirawit11.gumroad.com/l/shipsafe-audit](https://sirawit11.gumroad.com/l/shipsafe-audit)
 
 ## ShipSafe Lite (free, 8 checks)
 
@@ -50,7 +51,11 @@ ShipSafe Lite is the free preview. The full kit adds a 32-check scanner, HTML/JS
 
 Details and the sample report: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
 
-Paid checkout is not live yet. The landing page buttons currently point at a “launching shortly” note.
+Buy the $29 Pro Kit: [https://sirawit11.gumroad.com/l/shipsafe-audit](https://sirawit11.gumroad.com/l/shipsafe-audit)
+
+ShipSafe is a checklist and scanner that catches common issues. It does not guarantee that an app is fully secure. The $49 Express Audit is not for sale yet.
+
+If the files don't open or are incomplete, contact us through Gumroad and we'll fix it or refund you.
 
 ## Site
 
