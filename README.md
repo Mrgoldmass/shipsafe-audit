@@ -55,7 +55,9 @@ Buy the $29 Pro Kit: [https://sirawit11.gumroad.com/l/shipsafe-audit](https://si
 
 ShipSafe is a checklist and scanner that catches common issues. It does not guarantee that an app is fully secure. The $49 Express Audit is not for sale yet.
 
-If the files don't open or are incomplete, contact us through Gumroad and we'll fix it or refund you.
+14-Day Refund Guarantee: if it doesn't run cleanly on Node 18+ or doesn't save you hours of pre-launch security work, reply to your receipt email within 14 days for a full refund.
+
+Support: reply to your Gumroad receipt email, or message us from the Gumroad product page.
 
 ## Site
 
