@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShipSafe Audit — Pre-Launch Security Toolkit for Vibe-Coded Apps</title>
+  <meta name="description" content="Scan your Lovable, Bolt, Cursor, Next.js and Supabase app locally. Catch leaked API keys, open RLS tables, and unverified Stripe webhooks before you launch." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://ppv888.github.io/shipsafe-audit/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShipSafe Audit" />
+  <meta property="og:title" content="ShipSafe Audit — Pre-Launch Security Toolkit for Vibe-Coded Apps" />
+  <meta property="og:description" content="Local security checks for vibe-coded Next.js, Supabase, and Stripe apps. Free in-browser leak checker plus an open-source CLI. Nothing is uploaded." />
+  <meta property="og:url" content="https://ppv888.github.io/shipsafe-audit/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ShipSafe Audit — Pre-Launch Security Toolkit for Vibe-Coded Apps" />
+  <meta name="twitter:description" content="Local security checks for vibe-coded Next.js, Supabase, and Stripe apps. Free in-browser leak checker plus an open-source CLI." />
+  <style>
+    :root { --bg:#070b14; --card:#101726; --border:#1f2a44; --text:#e5e7eb; --muted:#94a3b8; --accent:#22c55e; --accent2:#38bdf8; --danger:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:1040px; margin:0 auto; padding:0 24px; }
+    header { padding:22px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .logo { font-weight:800; font-size:19px; color:#fff; letter-spacing:-0.02em; text-decoration:none; }
+    .logo span { color:var(--accent); }
+    nav a { color:var(--muted); text-decoration:none; margin-left:20px; font-size:14px; }
+    nav a:hover { color:#fff; }
+    .hero { padding:72px 0 48px; text-align:center; }
+    .pill { display:inline-block; background:#052e16; border:1px solid #166534; color:#86efac; font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+    h1 { font-size:clamp(32px,5vw,52px); line-height:1.12; margin:0 auto 18px; max-width:820px; color:#fff; letter-spacing:-0.03em; }
+    .sub { font-size:18px; color:var(--muted); max-width:680px; margin:0 auto 30px; }
+    .cta-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:13px 24px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; transition:transform .12s ease; cursor:pointer; border:none; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--accent); color:#052e16; }
+    .btn-secondary { background:#1e293b; color:#fff; border:1px solid #334155; }
+    section { padding:48px 0; }
+    h2 { font-size:28px; color:#fff; margin:0 0 12px; letter-spacing:-0.02em; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; margin-top:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+    .card h3 { margin:0 0 8px; color:#fff; font-size:18px; }
+    .muted { color:var(--muted); font-size:14.5px; }
+    .price { font-size:38px; font-weight:800; color:#fff; margin:12px 0 4px; }
+    .price small { font-size:14px; font-weight:500; color:var(--muted); }
+    ul.check { padding-left:20px; margin:16px 0 22px; color:#cbd5e1; font-size:14.5px; }
+    ul.check li { margin-bottom:8px; }
+    .tool-box textarea { width:100%; min-height:130px; background:#020617; color:#e2e8f0; border:1px solid #334155; border-radius:10px; padding:14px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+    .tool-out { margin-top:14px; background:#020617; border:1px solid #1e293b; border-radius:10px; padding:14px; font-size:13.5px; }
+    .hit { padding:8px 10px; border-left:3px solid var(--danger); background:#1f1215; margin-bottom:8px; border-radius:4px; }
+    .ok { padding:10px; border-left:3px solid var(--accent); background:#052e16; color:#bbf7d0; border-radius:4px; }
+    .note { background:#1c1917; border:1px solid #854d0e; color:#fde68a; border-radius:12px; padding:16px 18px; margin-top:22px; }
+    .privacy { background:#0b1220; border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-top:18px; }
+    footer { padding:36px 0; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:13.5px; }
+    footer a { color:#cbd5e1; }
+    footer p { margin:8px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="./">Ship<span>Safe</span> Audit</a>
+      <nav>
+        <a href="#free-checker">Free Checker</a>
+        <a href="sample-report.html">Sample Report</a>
+        <a href="https://github.com/ppv888/shipsafe-audit">Free open-source CLI</a>
+        <a href="#included">What's Included</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="pill">100% Local CLI · Zero Code Upload · Node 18+</div>
+      <h1>Ship your vibe-coded app without leaking API keys or exposing Supabase tables.</h1>
+      <p class="sub">Built for founders shipping with Lovable, Bolt.new, Cursor, v0, Next.js and Supabase. Run deterministic security checks offline, fix leaked keys and open RLS policies, and launch with a clearer picture of what is exposed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">See Pro Kit pricing — $29</a>
+        <a class="btn btn-secondary" href="sample-report.html">View Sample Report</a>
+        <a class="btn btn-secondary" href="https://github.com/ppv888/shipsafe-audit">Free open-source CLI</a>
+      </div>
+    </div>
+
+    <section id="free-checker">
+      <div class="card tool-box">
+        <h2>Try the Free Instant Browser Leak Checker</h2>
+        <p class="muted">Paste any <code>.env</code> snippet, Supabase SQL policy, or API route below. Everything runs 100% in your browser. Nothing is sent to any server, and this page makes no network calls while scanning.</p>
+        <textarea id="pasteInput" placeholder="Paste .env or SQL here, e.g. a public env var, a Stripe secret key, a Supabase service_role JWT, or CREATE POLICY ... USING (true);"></textarea>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="runBrowserCheck()">Scan Snippet Now</button>
+          <button class="btn btn-secondary" type="button" onclick="loadDemo()">Load Vulnerable Example</button>
+        </div>
+        <div id="toolOut" class="tool-out muted">Results will appear here. For full repository scanning, use the free ShipSafe Lite CLI or the Pro Kit below.</div>
+        <div class="privacy">
+          <strong>Privacy:</strong> The leak checker reads only the text you paste and evaluates it locally in this tab. It does not upload snippets, store them on a server, or call any API. Close the tab to discard the paste.
+        </div>
+      </div>
+    </section>
+
+    <section id="included">
+      <h2>What the paid kit is for</h2>
+      <p class="muted">The free checker and ShipSafe Lite CLI catch a short list of high-impact leaks. The Pro Kit is the full local audit workflow.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Deterministic, Not Probabilistic</h3>
+          <p class="muted">LLMs skip files, hallucinate line numbers, and require pasting private code into a chat box. The Pro CLI scans every file locally with 32 exact rules and reports exact <code>file:line</code> matches.</p>
+        </div>
+        <div class="card">
+          <h3>Copy-Paste Production Fixes</h3>
+          <p class="muted">Includes tested Supabase RLS SQL templates (user-owned, multi-tenant orgs, private storage buckets), Next.js rate-limiting and header middleware, and a verified Stripe webhook handler.</p>
+        </div>
+        <div class="card">
+          <h3>Launch Report You Can Share</h3>
+          <p class="muted">Generate a clean HTML security report plus a 30-check Excel Launch Readiness Workbook and Sign-Off Sheet when you need a written record of what was checked.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Simple One-Time Pricing</h2>
+      <p class="muted">No subscriptions. Checkout is not live yet. Use the free checker and open-source CLI while paid kits are being prepared.</p>
+      <div class="grid-2">
+        <div class="card" style="border-color:var(--accent);">
+          <h3>ShipSafe Pro Kit (Self-Service)</h3>
+          <div class="price">$29 <small>one-time</small></div>
+          <p class="muted">ZIP download for unlimited personal and client repositories, once checkout opens.</p>
+          <ul class="check">
+            <li><strong>shipsafe-scan.mjs</strong> — 32-check zero-dependency Node 18+ CLI (HTML, JSON, Markdown reports + CI <code>--strict</code> mode)</li>
+            <li><strong>Supabase RLS SQL Pack</strong> — User-owned, multi-tenant org, and private storage bucket policies</li>
+            <li><strong>Next.js Security Middleware</strong> — Rate limiting (429) + HSTS, CSP, X-Frame-Options headers</li>
+            <li><strong>Verified Stripe Webhook Template</strong> — HMAC signature check + idempotency guard</li>
+            <li><strong>Emergency Key Rotation Playbook</strong> — Git-history scrub and rotation checklist</li>
+            <li><strong>Excel Launch Audit Workbook (.xlsx)</strong> — 30-point matrix + Client Sign-Off Sheet</li>
+          </ul>
+          <a class="btn btn-primary checkout-btn" style="width:100%; text-align:center;" data-checkout="pro-kit" id="buy-pro" href="#checkout-soon">Buy Pro Kit — $29</a>
+        </div>
+        <div class="card">
+          <h3>ShipSafe Express Audit (Done-For-You)</h3>
+          <div class="price">$49 <small>one-time · 24h delivery</small></div>
+          <p class="muted">A second pair of eyes before Product Hunt or your first paying users. Zero meetings, fixed scope. Orders open with checkout.</p>
+          <ul class="check">
+            <li><strong>Everything in the $29 Pro Kit included</strong></li>
+            <li>Live URL security header, client-bundle key exposure, and public endpoint check</li>
+            <li>Full 32-check repository audit (if you share a read-only GitHub link)</li>
+            <li>Prioritized Critical/High/Medium HTML + Markdown report with exact fix patches</li>
+            <li>Delivered directly to your inbox within 24 hours</li>
+          </ul>
+          <a class="btn btn-secondary checkout-btn" style="width:100%; text-align:center;" data-checkout="express-audit" id="buy-express" href="#checkout-soon">Order Express Audit — $49</a>
+        </div>
+      </div>
+      <div class="note" id="checkout-soon">
+        <strong>Launching shortly — checkout opens in the next few days.</strong>
+        Paid kits are not for sale yet. The $29 and $49 buttons stay on this page until checkout URLs are added.
+      </div>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Does the CLI upload my code?</h3>
+          <p class="muted">Never. ShipSafe Lite is plain readable JavaScript with zero dependencies and zero network requests. It runs on your machine against a local path.</p>
+        </div>
+        <div class="card">
+          <h3>What stacks are supported?</h3>
+          <p class="muted">Optimized for Lovable, Bolt.new, Cursor, v0, Replit, Next.js, Vite, React, TypeScript, Supabase, Firebase, and Stripe apps.</p>
+        </div>
+        <div class="card">
+          <h3>What if a paid kit does not work for me?</h3>
+          <p class="muted">When checkout opens, a 14-day refund policy will apply. Reply to the purchase receipt email. Until then, nothing is charged on this site.</p>
+        </div>
+        <div class="card">
+          <h3>Is this a replacement for a formal penetration test?</h3>
+          <p class="muted">No. ShipSafe Audit catches high-impact misconfigurations (leaked keys, open RLS, missing webhook verification, missing rate limits) that show up often in early-stage vibe-coded apps.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>ShipSafe Audit · Independent Developer Security Tooling</p>
+      <p><a href="sample-report.html">Sample Report</a> · <a href="https://github.com/ppv888/shipsafe-audit">Free open-source CLI</a> · <a href="#free-checker">Free Checker</a> · <a href="#pricing">Pricing</a></p>
+      <p>Privacy: the browser checker and the CLI run locally. This site does not collect the code or secrets you scan.</p>
+      <p>Support: <a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const CHECKOUT_PRO_URL = '#checkout-soon';
+    const CHECKOUT_EXPRESS_URL = '#checkout-soon';
+
+    document.getElementById('buy-pro').setAttribute('href', CHECKOUT_PRO_URL);
+    document.getElementById('buy-express').setAttribute('href', CHECKOUT_EXPRESS_URL);
+
+    const CHECKS = [
+      { sev: "CRITICAL", title: "Hardcoded OpenAI API Key", re: /\bsk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}\b/ },
+      { sev: "CRITICAL", title: "Hardcoded Stripe Live Secret Key (sk_live_)", re: /\bsk_live_[A-Za-z0-9]{16,}\b/ },
+      { sev: "CRITICAL", title: "Hardcoded Stripe Secret Key", re: /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b/ },
+      { sev: "CRITICAL", title: "Secret Exposed via Public Client Prefix (VITE_/NEXT_PUBLIC_)", re: /\b(?:VITE|NEXT_PUBLIC|REACT_APP)_[A-Z0-9_]*(?:SECRET|SERVICE_ROLE|PRIVATE|PASSWORD|OPENAI|STRIPE_SECRET)[A-Z0-9_]*\b/ },
+      { sev: "CRITICAL", title: "Overly Permissive Supabase RLS: USING (true)", re: /USING\s*\(\s*true\s*\)/i },
+      { sev: "CRITICAL", title: "RLS Explicitly Disabled", re: /DISABLE\s+ROW\s+LEVEL\s+SECURITY/i },
+      { sev: "HIGH", title: "Wildcard CORS Header (*)", re: /Access-Control-Allow-Origin['"\s:]+\*/i },
+      { sev: "HIGH", title: "Unsanitized dangerouslySetInnerHTML", re: /dangerouslySetInnerHTML/ },
+    ];
+
+    function decodeJwtPayload(token) {
+      try {
+        const parts = token.split(".");
+        if (parts.length < 2) return null;
+        const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+        return JSON.parse(atob(padded));
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function findServiceRoleJwts(txt) {
+      const jwtRe = /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g;
+      const found = [];
+      let match;
+      while ((match = jwtRe.exec(txt))) {
+        const payload = decodeJwtPayload(match[0]);
+        if (payload && payload.role === "service_role") found.push(match[0]);
+      }
+      return found;
+    }
+
+    function toBase64Url(obj) {
+      return btoa(JSON.stringify(obj)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    function loadDemo() {
+      const stripeLive = "sk_" + "live_" + "DEMOonly0000000000000000";
+      const serviceJwt = [
+        toBase64Url({ alg: "HS256", typ: "JWT" }),
+        toBase64Url({ iss: "supabase-demo", role: "service_role", ref: "demo" }),
+        "demosignature"
+      ].join(".");
+      document.getElementById("pasteInput").value =
+        "NEXT_PUBLIC_OPENAI_API_KEY=" + "sk-" + "proj-" + "DEMO1234567890abcdefghijklmnop\n" +
+        "STRIPE_SECRET_KEY=" + stripeLive + "\n" +
+        "SUPABASE_SERVICE_ROLE_KEY=" + serviceJwt + "\n" +
+        'CREATE POLICY "allow_all" ON public.invoices FOR SELECT USING (true);\n' +
+        'headers: { "Access-Control-Allow-Origin": "*" }';
+      runBrowserCheck();
+    }
+
+    function runBrowserCheck() {
+      const txt = document.getElementById("pasteInput").value || "";
+      const out = document.getElementById("toolOut");
+      if (!txt.trim()) { out.innerHTML = '<span class="muted">Paste a snippet above to scan.</span>'; return; }
+      const hits = CHECKS.filter(c => c.re.test(txt)).map(h => ({ sev: h.sev, title: h.title }));
+      if (findServiceRoleJwts(txt).length) {
+        hits.unshift({ sev: "CRITICAL", title: "Supabase service_role JWT" });
+      }
+      const unique = [];
+      const seen = {};
+      hits.forEach(h => {
+        if (h.title === "Hardcoded Stripe Secret Key" && seen["Hardcoded Stripe Live Secret Key (sk_live_)"]) return;
+        if (!seen[h.title]) { seen[h.title] = true; unique.push(h); }
+      });
+      if (!unique.length) {
+        out.innerHTML = '<div class="ok">No issues matched these quick browser checks. Run ShipSafe Lite across your entire repository before launch.</div>';
+        return;
+      }
+      out.innerHTML = unique.map(h => '<div class="hit"><strong>[' + h.sev + ']</strong> ' + h.title + '</div>').join("") +
+        '<div style="margin-top:10px;color:#94a3b8;">Found ' + unique.length + ' issue(s) in this snippet. ShipSafe Lite scans a local repository with 8 core checks. The Pro Kit adds the full 32-check audit and copy-paste SQL and middleware fixes.</div>';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShipSafe Sample Security Audit Report — Grade F (0/100)</title>
+<meta name="description" content="Sample ShipSafe Audit HTML report for a deliberately vulnerable demo app. Illustrative findings only; not a scan of a real customer project." />
+<link rel="canonical" href="https://ppv888.github.io/shipsafe-audit/sample-report.html" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="ShipSafe Sample Security Audit Report" />
+<meta property="og:description" content="Illustrative ShipSafe Audit report for a demo vulnerable app. Not a real customer scan." />
+<meta property="og:url" content="https://ppv888.github.io/shipsafe-audit/sample-report.html" />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#0b1020; color:#e5e7eb; margin:0; padding:32px; line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:24px; margin-bottom:20px; }
+  h1 { margin:0 0 8px; font-size:26px; color:#fff; }
+  .meta { color:#9ca3af; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:16px; }
+  .stat { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px; text-align:center; }
+  .stat .num { font-size:28px; font-weight:700; color:#fff; }
+  .stat .lbl { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.05em; }
+  .finding { background:#111827; border:1px solid #1f2937; border-radius:10px; padding:18px; margin-bottom:14px; }
+  .finding-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .badge { color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .rule-id { font-family:monospace; color:#93c5fd; font-size:13px; }
+  .cat { margin-left:auto; font-size:12px; color:#94a3b8; background:#1e293b; padding:2px 8px; border-radius:999px; }
+  .loc { font-size:13px; color:#cbd5e1; margin-bottom:8px; }
+  .snippet { background:#020617; color:#fca5a5; padding:10px 12px; border-radius:6px; overflow-x:auto; font-size:12.5px; margin:0 0 10px; }
+  .fix { font-size:13.5px; color:#bbf7d0; background:#052e16; border:1px solid #14532d; padding:10px 12px; border-radius:6px; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color:#86efac; }
+  .nav { margin-bottom:16px; font-size:14px; }
+  .banner { background:#1c1917; border:1px solid #854d0e; color:#fde68a; border-radius:10px; padding:12px 14px; margin-bottom:16px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="./">← Back to ShipSafe Audit</a> · <a href="https://github.com/ppv888/shipsafe-audit">Free open-source CLI</a></div>
+  <div class="banner">Sample report for a deliberately vulnerable demo app. Findings are illustrative. This is not a scan of a customer project, and it is not a testimonial.</div>
+  <div class="card">
+    <h1>ShipSafe Security Audit Report</h1>
+    <div class="meta">Scanned: <code>demo-vulnerable-app</code> · Files: 3 · Rules: 32 · Timestamp: 2026-12-31T01:04:07.976Z</div>
+    <div class="grid">
+      <div class="stat"><div class="num">0/100</div><div class="lbl">Security Score (Grade F)</div></div>
+      <div class="stat"><div class="num" style="color:#f87171">4</div><div class="lbl">Critical</div></div>
+      <div class="stat"><div class="num" style="color:#fb923c">3</div><div class="lbl">High</div></div>
+      <div class="stat"><div class="num" style="color:#facc15">2</div><div class="lbl">Medium</div></div>
+      <div class="stat"><div class="num" style="color:#60a5fa">0</div><div class="lbl">Low</div></div>
+    </div>
+  </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#dc2626">CRITICAL</span>
+        <span class="rule-id">SS-001</span>
+        <strong>Hardcoded OpenAI API Key</strong>
+        <span class="cat">Secrets</span>
+      </div>
+      <div class="loc">Location: <code>.env:1</code></div>
+      <pre class="snippet">NEXT_PUB...REDACTED..._KEY=sk-proj-...REDACTED...mnop</pre>
+      <div class="fix"><strong>Fix:</strong> Remove the key from source code immediately, rotate it in OpenAI Dashboard, and load via process.env.OPENAI_API_KEY on the server only.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#dc2626">CRITICAL</span>
+        <span class="rule-id">SS-008</span>
+        <strong>Secret Variable Exposed via Public Client Prefix (VITE_/NEXT_PUBLIC_/REACT_APP_)</strong>
+        <span class="cat">Client Exposure</span>
+      </div>
+      <div class="loc">Location: <code>.env:1</code></div>
+      <pre class="snippet">NEXT_PUB...REDACTED..._KEY=sk-proj-...REDACTED...mnop</pre>
+      <div class="fix"><strong>Fix:</strong> Remove the VITE_/NEXT_PUBLIC_/REACT_APP_ prefix. Anything with these prefixes is bundled into client JS and visible to every visitor. Move the call to a server API route or Edge Function.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#dc2626">CRITICAL</span>
+        <span class="rule-id">SS-008</span>
+        <strong>Secret Variable Exposed via Public Client Prefix (VITE_/NEXT_PUBLIC_/REACT_APP_)</strong>
+        <span class="cat">Client Exposure</span>
+      </div>
+      <div class="loc">Location: <code>.env:2</code></div>
+      <pre class="snippet">NEXT_PUB...REDACTED..._KEY=eyJhbGci...REDACTED...demo</pre>
+      <div class="fix"><strong>Fix:</strong> Remove the VITE_/NEXT_PUBLIC_/REACT_APP_ prefix. Anything with these prefixes is bundled into client JS and visible to every visitor. Move the call to a server API route or Edge Function.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#dc2626">CRITICAL</span>
+        <span class="rule-id">SS-010</span>
+        <strong>Overly Permissive Supabase RLS Policy: USING (true)</strong>
+        <span class="cat">Supabase RLS</span>
+      </div>
+      <div class="loc">Location: <code>supabase/001_init.sql:7</code></div>
+      <pre class="snippet">CREATE POLICY &quot;allow_all&quot; ON public.user_invoices FOR SELECT USING (true);</pre>
+      <div class="fix"><strong>Fix:</strong> Replace USING (true) with explicit ownership or tenant checks such as USING (auth.uid() = user_id). See remediation/supabase-rls-templates.sql.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#ea580c">HIGH</span>
+        <span class="rule-id">SS-018</span>
+        <strong>Wildcard CORS Header (Access-Control-Allow-Origin: *)</strong>
+        <span class="cat">CORS</span>
+      </div>
+      <div class="loc">Location: <code>src/app/api/stripe/webhook.ts:5</code></div>
+      <pre class="snippet">headers: { &quot;Access-C...REDACTED...igin&quot;: &quot;*&quot; }</pre>
+      <div class="fix"><strong>Fix:</strong> Restrict Access-Control-Allow-Origin to your exact production domain(s) instead of '*'.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#ea580c">HIGH</span>
+        <span class="rule-id">SS-013</span>
+        <strong>SQL Table Created Without Enabling RLS in Same Migration (user_invoices)</strong>
+        <span class="cat">Supabase RLS</span>
+      </div>
+      <div class="loc">Location: <code>supabase/001_init.sql:1</code></div>
+      <pre class="snippet">CREATE TABLE public.user_invoices (</pre>
+      <div class="fix"><strong>Fix:</strong> Add ALTER TABLE &lt;table_name&gt; ENABLE ROW LEVEL SECURITY; and explicit SELECT/INSERT/UPDATE/DELETE policies in the same migration.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#ea580c">HIGH</span>
+        <span class="rule-id">SS-025</span>
+        <strong>.env File Present in Repository Root Without .gitignore Protection</strong>
+        <span class="cat">Secrets Hygiene</span>
+      </div>
+      <div class="loc">Location: <code>.gitignore:1</code></div>
+      <pre class="snippet">.env file exists in repo without '.env' listed in .gitignore</pre>
+      <div class="fix"><strong>Fix:</strong> Add .env, .env.local, and .env.*.local to .gitignore and run 'git rm --cached .env' if already tracked.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#ca8a04">MEDIUM</span>
+        <span class="rule-id">SS-027</span>
+        <strong>Sensitive Data Logged to Console (token/secret/password/key)</strong>
+        <span class="cat">Logging</span>
+      </div>
+      <div class="loc">Location: <code>src/app/api/stripe/webhook.ts:3</code></div>
+      <pre class="snippet">console.log(&quot;Webhook secret:&quot;, process.env.STRIPE_WEBHOOK_SECRET);</pre>
+      <div class="fix"><strong>Fix:</strong> Remove sensitive variables from console logs so credentials are not leaked in browser consoles or log aggregators.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span class="badge" style="background:#ca8a04">MEDIUM</span>
+        <span class="rule-id">SS-028</span>
+        <strong>No Security Headers Configured (next.config / vercel.json / middleware)</strong>
+        <span class="cat">Security Headers</span>
+      </div>
+      <div class="loc">Location: <code>(repository-wide)</code></div>
+      <pre class="snippet">No CSP, HSTS, or X-Frame-Options header config detected</pre>
+      <div class="fix"><strong>Fix:</strong> Add Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, and X-Content-Type-Options. See remediation/nextjs-security-middleware.ts.</div>
+    </div>
+    <p class="meta"><a href="./">Back to ShipSafe Audit</a> · Support: SUPPORT_EMAIL</p>
+</div>
+</body>
+</html>
