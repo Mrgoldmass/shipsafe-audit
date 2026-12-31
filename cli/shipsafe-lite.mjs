@@ -3,8 +3,8 @@
  * ShipSafe Lite (Free Open-Source Preview — 8 Core Checks)
  * MIT License
  *
- * Full ShipSafe Audit kit: https://ppv888.github.io/shipsafe-audit/
- * Source: https://github.com/ppv888/shipsafe-audit
+ * Full ShipSafe Audit kit: https://mrgoldmass.github.io/shipsafe-audit/
+ * Source: https://github.com/Mrgoldmass/shipsafe-audit
  *
  * Privacy: runs locally. Reads files from disk. Makes no network requests.
  */
@@ -82,4 +82,4 @@ console.log(`ShipSafe Lite: ${hits.length} findings across 8 core checks.`);
 for (const h of hits) console.log(`  [${h.sev}] ${h.id} ${h.title} -> ${h.file}`);
 console.log("\nPrivacy: this scan ran locally and made no network requests.");
 console.log("Full ShipSafe Audit kit (32 scanner rules, reports, SQL and middleware starter templates):");
-console.log("https://ppv888.github.io/shipsafe-audit/");
+console.log("https://mrgoldmass.github.io/shipsafe-audit/");

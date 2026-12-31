@@ -2,9 +2,9 @@
 
 Local security checks for vibe-coded Next.js, Supabase, and Stripe apps.
 
-- Landing page: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
+- Landing page: [https://mrgoldmass.github.io/shipsafe-audit/](https://mrgoldmass.github.io/shipsafe-audit/)
 - Free open-source scanner: [`cli/shipsafe-lite.mjs`](cli/shipsafe-lite.mjs)
-- Full ShipSafe Audit kit: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
+- Full ShipSafe Audit kit: [https://mrgoldmass.github.io/shipsafe-audit/](https://mrgoldmass.github.io/shipsafe-audit/)
 - Buy the $29 Pro Kit on Gumroad: [https://sirawit11.gumroad.com/l/shipsafe-audit](https://sirawit11.gumroad.com/l/shipsafe-audit)
 
 ## ShipSafe Lite (free, 8 checks)
@@ -49,7 +49,7 @@ The free leak checker on the landing page also runs in the browser. Paste stays 
 
 ShipSafe Lite is the free preview. The full kit adds 32 scanner rules, HTML/JSON/Markdown reports, Supabase RLS SQL starter templates to adapt, Next.js security middleware, a Stripe webhook starter template, and a 30-item workbook with a launch checklist sign-off page.
 
-Details and the sample report: [https://ppv888.github.io/shipsafe-audit/](https://ppv888.github.io/shipsafe-audit/)
+Details and the sample report: [https://mrgoldmass.github.io/shipsafe-audit/](https://mrgoldmass.github.io/shipsafe-audit/)
 
 Buy the $29 Pro Kit: [https://sirawit11.gumroad.com/l/shipsafe-audit](https://sirawit11.gumroad.com/l/shipsafe-audit)
 
